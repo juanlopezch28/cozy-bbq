@@ -1,11 +1,12 @@
 import { Link } from 'react-router-dom';
-import { event, images } from '../config/site';
+import { event, images, isDonationConfigured } from '../config/site';
 import { combos, formatPrice } from '../content/menu';
 import { usePageMeta } from '../hooks/usePageMeta';
 import { useViewItemList } from '../hooks/useAnalytics';
 import { mapsUrl, downloadIcs } from '../lib/links';
 import { Marquee } from '../components/Marquee';
 import { EventJsonLd } from '../components/EventJsonLd';
+import { DonateButton } from '../components/DonateButton';
 import { SpinSticker, Tag } from '../components/Sticker';
 import {
   Burger,
@@ -204,6 +205,25 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {/* ---------- DONATE ---------- */}
+      {isDonationConfigured && (
+        <section className="donate-band" aria-labelledby="donate-band-title">
+          <div className="container donate-band__inner">
+            <Heart className="donate-band__heart" />
+            <div className="donate-band__text">
+              <h2 id="donate-band-title" className="display display--lg">
+                Can’t make it? Give anyway.
+              </h2>
+              <p>
+                No ticket needed. Donate any amount on our Cozy BBQ action page and help children with severe burns get
+                better care.
+              </p>
+            </div>
+            <DonateButton location="home_donate_band" className="btn btn--dark btn--lg" />
+          </div>
+        </section>
+      )}
 
       {/* ---------- CLOSING ---------- */}
       <section className="closing" aria-labelledby="closing-title">

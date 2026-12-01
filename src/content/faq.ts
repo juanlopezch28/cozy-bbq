@@ -54,7 +54,7 @@ export const faqs: FaqItem[] = [
     id: 'donate-without-attending',
     question: 'Can I donate without attending?',
     answer: isDonationConfigured
-      ? 'Absolutely. You can donate directly through our own fundraising page for 3FM Serious Request.'
+      ? 'Absolutely. You can donate any amount on our Cozy BBQ action page on the 3FM Serious Request website. No ticket needed.'
       : 'Yes — our direct donation page is on its way. In the meantime, you can read more about the campaign on the official 3FM website.',
     link: isDonationConfigured
       ? { label: 'Donate to the cause', to: links.donationUrl, external: true, trackEvent: 'donate_click' }

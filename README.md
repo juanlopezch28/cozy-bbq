@@ -81,11 +81,15 @@ Las variables tienen prioridad sobre `site.ts`. Ver `.env.example`.
 
 La web no simula carritos, pagos ni confirmaciones: todo ocurre en Weeztix.
 
-## 7. Página de donación
+## 7. Donaciones
 
-Cuando exista la página de vuestra acción en la plataforma de 3FM Serious Request, pon su URL en `VITE_DONATION_URL`. Al hacerlo:
-- en `/cause` aparece el botón **"Donate to the cause"** (evento `donate_click`);
-- la FAQ "Can I donate without attending?" enlaza a esa página.
+**Conectada:** `https://www.npo3fm.nl/kominactie/acties/cozy-bbq` (valor por defecto de `links.donationUrl` en `src/config/site.ts`; `VITE_DONATION_URL` en Netlify lo sustituye). El botón **"Donate to the cause"** (`src/components/DonateButton.tsx`) abre esa página en una pestaña nueva, registra `donate_click` con `link_location`, y aparece en:
+- la cabecera (desde 1100 px) y el menú móvil;
+- una franja "Can't make it? Give anyway." en la Home;
+- el inicio y la tarjeta de donación de `/cause`;
+- el final de `/menu`, el footer y la FAQ "Can I donate without attending?".
+
+Si se vacía la URL, todos esos botones desaparecen y `/cause` vuelve a mostrar "Learn about the cause".
 
 ## 8. Consentimiento y GA4
 
@@ -152,7 +156,6 @@ Esta integración **no está terminada** hasta verificarla con la configuración
 
 **Pendiente (datos o conexiones externas)**
 - Tienda (Weeztix) conectada: falta revisar comisiones, tipo de IVA y hacer una compra de prueba.
-- URL de vuestra acción en 3FM (donación).
 - ID de GA4 y medición de compras en Weeztix (sección 8).
 - Instagram y número de WhatsApp.
 - Bebidas, ingredientes, alérgenos y opciones vegetarianas.

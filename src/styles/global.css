@@ -1001,6 +1001,61 @@ main:focus {
   }
 }
 
+/* ============ Donate ============ */
+.site-header__donate {
+  white-space: nowrap;
+}
+/* Below 1100px the header has no room for it; the mobile menu carries the donate button. */
+@media (max-width: 1099.98px) {
+  .site-header__donate {
+    display: none;
+  }
+}
+.mobile-nav__donate {
+  width: 100%;
+  margin-top: var(--space-4);
+  --btn-bg: var(--white);
+}
+.donate-band {
+  background: var(--peach);
+  border-block: var(--border);
+  padding-block: clamp(2.5rem, 6vw, 4rem);
+}
+.donate-band__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-5) var(--space-6);
+}
+.donate-band__heart {
+  width: 84px;
+  flex: none;
+  transform: rotate(-10deg);
+}
+.donate-band__text {
+  flex: 1 1 380px;
+}
+.donate-band__text p {
+  margin-top: var(--space-2);
+  font-size: var(--fs-lead);
+  max-width: 48ch;
+}
+.donate-nudge {
+  margin-top: var(--space-6);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  background: var(--peach);
+  border: 2px dashed var(--black);
+  border-radius: var(--radius);
+  padding: var(--space-4) var(--space-5);
+}
+.page-hero__actions {
+  margin-top: var(--space-6);
+}
+
 /* ============ Page hero (inner pages) ============ */
 .page-hero {
   position: relative;

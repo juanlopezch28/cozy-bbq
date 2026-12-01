@@ -1,9 +1,10 @@
 import { Link } from 'react-router-dom';
-import { isWeeztixConfigured, event, links } from '../config/site';
+import { isWeeztixConfigured, isDonationConfigured, event, links } from '../config/site';
 import { combos, drinks, formatPrice } from '../content/menu';
 import { usePageMeta } from '../hooks/usePageMeta';
 import { useViewItemList } from '../hooks/useAnalytics';
 import { TicketButton } from '../components/TicketButton';
+import { DonateButton } from '../components/DonateButton';
 import { Tag } from '../components/Sticker';
 import { Burger, Cup, Flame, HotDog, Sparkle } from '../components/illustrations/Illustrations';
 
@@ -139,6 +140,15 @@ export default function Menu() {
           <p className="steps__more">
             More questions? <Link to="/faq" className="text-link">Read the FAQs →</Link>
           </p>
+          {isDonationConfigured && (
+            <div className="donate-nudge">
+              <p>
+                <strong>Can’t make it on {event.dateLabel}?</strong> You can still support the cause with a donation
+                of any amount.
+              </p>
+              <DonateButton location="menu_nudge" className="btn btn--dark" />
+            </div>
+          )}
         </div>
       </section>
     </>

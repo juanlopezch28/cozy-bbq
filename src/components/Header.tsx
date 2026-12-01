@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { Logo } from './Logo';
+import { DonateButton } from './DonateButton';
 
 export const navItems = [
   { to: '/', label: 'Home' },
@@ -52,6 +53,7 @@ export function Header() {
           </ul>
         </nav>
 
+        <DonateButton location="header" label="Donate" className="btn btn--outline site-header__donate" />
         <Link to="/menu#combos" className="btn btn--primary site-header__cta">
           Book your spot
         </Link>
@@ -86,6 +88,7 @@ export function Header() {
           <Link to="/menu#combos" className="btn btn--primary btn--lg mobile-nav__cta" onClick={() => setOpen(false)}>
             Book your spot
           </Link>
+          <DonateButton location="mobile_menu" className="btn btn--outline btn--lg mobile-nav__donate" />
         </nav>
       </div>
     </header>

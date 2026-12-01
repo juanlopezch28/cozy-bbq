@@ -1,8 +1,8 @@
 import { Link } from 'react-router-dom';
 import { images, links, isDonationConfigured } from '../config/site';
 import { usePageMeta } from '../hooks/usePageMeta';
-import { track } from '../lib/analytics';
 import { FundraisingProgress } from '../components/FundraisingProgress';
+import { DonateButton } from '../components/DonateButton';
 import { Tag } from '../components/Sticker';
 import { Burger, GiveBack, Heart, Sparkle } from '../components/illustrations/Illustrations';
 
@@ -25,6 +25,12 @@ export default function Cause() {
             Cozy BBQ is a student-led fundraiser supporting 3FM Serious Request and the Nederlandse Brandwonden
             Stichting.
           </p>
+          <div className="btn-row page-hero__actions">
+            <DonateButton location="cause_hero" className="btn btn--primary btn--lg" />
+            <Link to="/menu#combos" className="btn btn--outline-light btn--lg">
+              Book your spot
+            </Link>
+          </div>
         </div>
       </section>
 
@@ -130,17 +136,8 @@ export default function Cause() {
             <h2 className="display display--lg">Can’t join? You can still make a difference.</h2>
             {isDonationConfigured ? (
               <>
-                <p>Donate directly through our own fundraising page for 3FM Serious Request.</p>
-                <a
-                  className="btn btn--primary btn--lg"
-                  href={links.donationUrl}
-                  target="_blank"
-                  rel="noopener"
-                  onClick={() => track('donate_click', { source_page: '/cause', link_location: 'cause_donate_card' })}
-                >
-                  Donate to the cause<span className="visually-hidden"> (opens in a new tab)</span>
-                  <span aria-hidden="true" className="btn__arrow">↗</span>
-                </a>
+                <p>Donate any amount directly on our Cozy BBQ action page for 3FM Serious Request. No ticket needed.</p>
+                <DonateButton location="cause_donate_card" className="btn btn--primary btn--lg" />
               </>
             ) : (
               <>

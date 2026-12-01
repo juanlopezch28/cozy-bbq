@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { event, links, isInstagramConfigured, isWhatsappConfigured } from '../config/site';
+import { event, links, isInstagramConfigured, isWhatsappConfigured, isDonationConfigured } from '../config/site';
 import { whatsappUrl } from '../lib/links';
 import { track } from '../lib/analytics';
 import { navItems } from './Header';
@@ -50,6 +50,18 @@ export function Footer() {
                   onClick={() => track('whatsapp_click', { source_page: window.location.pathname, link_location: 'footer' })}
                 >
                   WhatsApp<span className="visually-hidden"> (opens in a new tab)</span>
+                </a>
+              </li>
+            )}
+            {isDonationConfigured && (
+              <li>
+                <a
+                  href={links.donationUrl}
+                  target="_blank"
+                  rel="noopener"
+                  onClick={() => track('donate_click', { source_page: window.location.pathname, link_location: 'footer' })}
+                >
+                  Donate to the cause<span className="visually-hidden"> (opens in a new tab)</span>
                 </a>
               </li>
             )}

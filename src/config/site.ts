@@ -47,10 +47,10 @@ export const links = {
   /** Name of the ticketing platform, shown in public copy. */
   ticketShopProvider: 'Weeztix',
   /**
-   * PENDING — the page of OUR OWN fundraising action on the 3FM Serious Request
-   * platform. Until set, the site shows "Learn about the cause" (official info page).
+   * Our own fundraising action on the 3FM Serious Request platform (donations).
+   * Env var VITE_DONATION_URL overrides it; empty = "Learn about the cause" fallback.
    */
-  donationUrl: env('VITE_DONATION_URL') || '',
+  donationUrl: env('VITE_DONATION_URL') || 'https://www.npo3fm.nl/kominactie/acties/cozy-bbq',
   /** Official 3FM page about starting/joining an action (informational fallback). */
   causeInfoUrl: 'https://www.npo3fm.nl/kominactie',
   /** PENDING — e.g. https://www.instagram.com/cozybbq.rotterdam */
