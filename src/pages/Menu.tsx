@@ -6,7 +6,7 @@ import { useViewItemList } from '../hooks/useAnalytics';
 import { TicketButton } from '../components/TicketButton';
 import { DonateButton } from '../components/DonateButton';
 import { Tag } from '../components/Sticker';
-import { Burger, Cup, Flame, HotDog, Sparkle } from '../components/illustrations/Illustrations';
+import { Burger, Cup, Flame, Heart, HotDog, Sparkle } from '../components/illustrations/Illustrations';
 
 const listItems = combos.map((c, i) => ({
   item_id: c.id,
@@ -109,6 +109,20 @@ export default function Menu() {
               Drink options, ingredients and allergen information will be added here once confirmed.
             </p>
           )}
+          {isDonationConfigured && (
+            <DonateButton
+              location="menu_wide_button"
+              className="donate-pill"
+              label={
+                <>
+                  <Heart className="donate-pill__icon" />
+                  <span className="donate-pill__text">
+                    <strong>Can’t make it?</strong> No worries, you can still donate here
+                  </span>
+                </>
+              }
+            />
+          )}
         </div>
       </section>
 
@@ -140,15 +154,6 @@ export default function Menu() {
           <p className="steps__more">
             More questions? <Link to="/faq" className="text-link">Read the FAQs →</Link>
           </p>
-          {isDonationConfigured && (
-            <div className="donate-nudge">
-              <p>
-                <strong>Can’t make it on {event.dateLabel}?</strong> You can still support the cause with a donation
-                of any amount.
-              </p>
-              <DonateButton location="menu_nudge" className="btn btn--dark" />
-            </div>
-          )}
         </div>
       </section>
     </>

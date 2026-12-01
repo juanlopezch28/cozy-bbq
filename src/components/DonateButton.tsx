@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { useLocation } from 'react-router-dom';
 import { links, isDonationConfigured } from '../config/site';
 import { track } from '../lib/analytics';
@@ -5,7 +6,7 @@ import { track } from '../lib/analytics';
 interface Props {
   /** Where the button sits (sent to GA4 as link_location). */
   location: string;
-  label?: string;
+  label?: ReactNode;
   className?: string;
 }
 
