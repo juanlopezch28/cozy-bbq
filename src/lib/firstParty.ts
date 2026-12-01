@@ -114,6 +114,7 @@ export function sendFirstParty(name: string, path: string, params: Record<string
       if (landingUtm.utm_source) payload.us = landingUtm.utm_source;
       if (landingUtm.utm_medium) payload.um = landingUtm.utm_medium;
       if (landingUtm.utm_campaign) payload.uc = landingUtm.utm_campaign;
+      if (landingUtm.utm_content) payload.ux = landingUtm.utm_content;
     }
   }
   const body = JSON.stringify(payload);

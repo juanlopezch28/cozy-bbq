@@ -40,9 +40,10 @@ check('partner → Partners', core.classifyChannel({ us: 'maeur', um: 'partner' 
 check('google → Search', core.classifyChannel({ r: 'www.google.com' }) === 'Search');
 check('wa.me → WhatsApp', core.classifyChannel({ r: 'wa.me' }) === 'WhatsApp');
 check('none → Direct', core.classifyChannel({}) === 'Direct');
+check('qr → QR code', core.classifyChannel({ us: 'qr', um: 'offline' }) === 'QR code');
 
 // --- collect validation
-check('valid page_view → 204', (await post({ n: 'page_view', p: '/', sid: 'aaaaaaaa1', d: 'mobile', ns: 1, us: 'instagram', um: 'social', uc: 'cozy_bbq_2026' })).status === 204);
+check('valid page_view → 204', (await post({ n: 'page_view', p: '/', sid: 'aaaaaaaa1', d: 'mobile', ns: 1, us: 'instagram', um: 'social', uc: 'cozy_bbq_2026', ux: 'story' })).status === 204);
 check('bad event name → 400', (await post({ n: 'purchase', p: '/', sid: 'aaaaaaaa1' })).status === 400);
 check('bad path → 400', (await post({ n: 'page_view', p: 'javascript:alert(1)', sid: 'aaaaaaaa1' })).status === 400);
 check('bad sid → 400', (await post({ n: 'page_view', p: '/', sid: 'x' })).status === 400);
@@ -74,7 +75,7 @@ check('5 page views', s.totals.pageviews === 5, s.totals);
 check('ticket click 1 (burger)', s.totals.ticketClicks === 1 && s.combos[0][0] === 'burger_drink_combo', s.combos);
 check('donate click 1 (cause_hero)', s.totals.donateClicks === 1 && s.donate[0][0] === 'cause_hero', s.donate);
 check('channels IG/Search/Direct', ch.Instagram === 1 && ch.Search === 1 && ch.Direct === 1, s.channels);
-check('campaign label', s.campaigns[0]?.[0] === 'instagram / social / cozy_bbq_2026', s.campaigns);
+check('campaign label', s.campaigns[0]?.[0] === 'instagram / social / cozy_bbq_2026 / story', s.campaigns);
 check('funnel 3→1 menu→1 ticket→1 donate', JSON.stringify(s.funnel) === JSON.stringify({ sessions: 3, menu: 1, ticket: 1, donate: 1 }), s.funnel);
 check('countries NL 2, BE 1', Object.fromEntries(s.countries).NL === 2 && Object.fromEntries(s.countries).BE === 1, s.countries);
 check('realtime active 3', s.realtime.activeNow === 3, s.realtime.activeNow);

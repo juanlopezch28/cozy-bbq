@@ -22,6 +22,7 @@ export interface StoredEvent {
   us?: string; // utm_source
   um?: string; // utm_medium
   uc?: string; // utm_campaign
+  ux?: string; // utm_content (where the link was placed: bio, story, qr…)
   c?: string; // combo id
   l?: string; // link location / list id
   cc?: string; // country code (from the hosting provider's geo lookup)
@@ -73,9 +74,11 @@ export function parseEvent(raw: unknown, now: number, country?: string): StoredE
     const us = clean(o.us);
     const um = clean(o.um);
     const uc = clean(o.uc);
+    const ux = clean(o.ux);
     if (us) ev.us = us;
     if (um) ev.um = um;
     if (uc) ev.uc = uc;
+    if (ux) ev.ux = ux;
     ev.ch = classifyChannel(ev);
   }
   return ev;
@@ -94,6 +97,7 @@ export function classifyChannel(e: { r?: string; us?: string; um?: string }): st
   if (s.includes('whatsapp') || /whatsapp\.com$|(^|\.)wa\.me$/.test(host)) return 'WhatsApp';
   if (s.includes('facebook') || /(^|\.)(facebook|fb)\.com$/.test(host)) return 'Facebook';
   if (/(email|newsletter)/.test(m)) return 'Email';
+  if (s === 'qr' || /^(qr|offline|print)$/.test(m)) return 'QR code';
   if (/(^|\.)(google|bing|duckduckgo|yahoo|ecosia|qwant|startpage)\./.test(host)) return 'Search';
   if (s) return 'Other campaigns';
   if (host) return 'Other websites';
@@ -163,7 +167,7 @@ export function aggregateDay(date: string, events: StoredEvent[]): DayAgg {
       inc(a.landing, e.p);
       inc(a.channels, e.ch || 'Direct');
       inc(a.referrers, e.r);
-      const camp = [e.us, e.um, e.uc].filter(Boolean).join(' / ');
+      const camp = [e.us, e.um, e.uc, e.ux].filter(Boolean).join(' / ');
       inc(a.campaigns, camp || undefined);
       inc(a.devices, e.d);
       inc(a.countries, e.cc || '??');

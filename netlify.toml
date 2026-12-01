@@ -5,6 +5,44 @@
 [build.environment]
   NODE_VERSION = "20"
 
+# Short tracking links (keep these ABOVE the SPA fallback).
+# Share these instead of the bare URL so /stats can tell where each visit came from.
+[[redirects]]
+  from = "/ig"
+  to = "/?utm_source=instagram&utm_medium=social&utm_campaign=cozy_bbq_2026&utm_content=bio"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/story"
+  to = "/?utm_source=instagram&utm_medium=social&utm_campaign=cozy_bbq_2026&utm_content=story"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/reel"
+  to = "/?utm_source=instagram&utm_medium=social&utm_campaign=cozy_bbq_2026&utm_content=reel"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/ad"
+  to = "/?utm_source=meta&utm_medium=paid_social&utm_campaign=cozy_bbq_2026&utm_content=ad"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/wa"
+  to = "/?utm_source=whatsapp&utm_medium=social&utm_campaign=cozy_bbq_2026"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/qr"
+  to = "/?utm_source=qr&utm_medium=offline&utm_campaign=cozy_bbq_2026&utm_content=presentation"
+  status = 302
+  force = true
+
 # Each main route is also pre-rendered to its own index.html (better share previews).
 # This SPA fallback keeps any other path working on direct access / reload.
 [[redirects]]

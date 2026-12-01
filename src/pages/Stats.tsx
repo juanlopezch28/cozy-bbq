@@ -568,7 +568,7 @@ export default function Stats() {
                 <BarList rows={data.donate} label={(k) => DONATE_LABELS[k] ?? k} />
               </Card>
 
-              <Card title="Campaigns (UTM)" sub="source / medium / campaign">
+              <Card title="Campaigns (UTM)" sub="source / medium / campaign / placement">
                 <SimpleTable rows={data.campaigns} head={['Campaign', 'Visits']} />
               </Card>
 

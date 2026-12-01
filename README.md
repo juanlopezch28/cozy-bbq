@@ -132,6 +132,19 @@ Si se vacía la URL, todos esos botones desaparecen y `/cause` vuelve a mostrar 
 
 Helpers en `src/lib/links.ts` (`utmPresets`, `withUtm`).
 
+**Enlaces cortos con UTM** (definidos en `netlify.toml`, redirigen a la Home con la etiqueta puesta). Usad estos en lugar del enlace normal:
+
+| Dónde | Enlace | Aparece en /stats como |
+| --- | --- | --- |
+| Bio de Instagram | `cozy-bbq.netlify.app/ig` | Instagram · `…/ bio` |
+| Stories (sticker de enlace) | `cozy-bbq.netlify.app/story` | Instagram · `…/ story` |
+| Reels / descripción de posts | `cozy-bbq.netlify.app/reel` | Instagram · `…/ reel` |
+| Anuncios de Meta | `cozy-bbq.netlify.app/ad` | Meta Ads · `…/ ad` |
+| Grupos de WhatsApp | `cozy-bbq.netlify.app/wa` | WhatsApp |
+| QR de la presentación / carteles | `cozy-bbq.netlify.app/qr` | QR code · `…/ presentation` |
+
+Para añadir otro (p. ej. un partner), copia un bloque `[[redirects]]` encima del fallback `/*`, con `utm_medium=partner`.
+
 **Medición de compras en Weeztix (pendiente, ver la guía de GTM de Weeztix):**
 1. Conectar GTM/GA4 en la tienda de Weeztix con el **mismo ID de medición** (misma propiedad) si se quiere un único embudo.
 2. Activar la medición entre dominios (dominio de la web + dominio de la tienda).
