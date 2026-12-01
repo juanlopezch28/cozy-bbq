@@ -1,6 +1,7 @@
 /**
- * GA4 integration — Basic Consent Mode.
+ * Analytics — GA4 (Basic Consent Mode) + our own first-party stats (/stats).
  *
+ *  - Both run only after the visitor accepts analytics.
  *  - Nothing from Google is loaded or requested until the visitor accepts.
  *  - No GA4 ID configured  → this module never loads anything.
  *  - Consent withdrawn     → measurement stops (consent update + ga-disable
@@ -12,6 +13,7 @@
  * "Page changes based on browser history events" to avoid duplicates.
  */
 import { analytics, isGa4Configured } from '../config/site';
+import { sendFirstParty, setFirstPartyActive } from './firstParty';
 
 type GtagArgs = [string, ...unknown[]];
 declare global {
@@ -24,6 +26,9 @@ declare global {
 
 const ID = analytics.ga4MeasurementId;
 let scriptInjected = false;
+/** Visitor accepted analytics (drives our own stats + GA4). */
+let consentGranted = false;
+/** GA4 actually loaded and measuring. */
 let enabled = false;
 let lastPageKey: string | null = null;
 let lastPagePath: string | null = null;
@@ -50,10 +55,12 @@ function gtag(..._args: GtagArgs) {
 }
 
 export function isAnalyticsActive() {
-  return enabled;
+  return consentGranted;
 }
 
 export function enableAnalytics() {
+  consentGranted = true;
+  setFirstPartyActive(true);
   if (!isGa4Configured) return;
   window[`ga-disable-${ID}`] = false;
 
@@ -86,6 +93,8 @@ export function enableAnalytics() {
 }
 
 export function disableAnalytics() {
+  consentGranted = false;
+  setFirstPartyActive(false);
   const wasEnabled = enabled;
   enabled = false;
   if (!isGa4Configured) return;
@@ -119,11 +128,13 @@ function deleteAnalyticsCookies() {
  * re-accepting consent on the same page never create duplicates.
  */
 export function trackPageView(pageKey: string, path: string) {
-  if (!enabled || pageKey === lastPageKey) return;
+  if (!consentGranted || pageKey === lastPageKey) return;
   lastPageKey = pageKey;
   // Same page again (e.g. tapping "Book your spot" while on /menu, or a #hash jump): not a new visit.
   if (path === lastPagePath) return;
   lastPagePath = path;
+  sendFirstParty('page_view', path);
+  if (!enabled) return;
   let location = window.location.origin + path;
   if (!campaignApplied) {
     campaignApplied = true;
@@ -141,10 +152,11 @@ export function trackPageView(pageKey: string, path: string) {
 
 /** Generic event. Pass `onceKey` to guarantee a single send (e.g. view_item_list per visit). */
 export function track(name: string, params: Record<string, unknown> = {}, onceKey?: string) {
-  if (!enabled) return;
+  if (!consentGranted) return;
   if (onceKey) {
     if (sentOnce.has(onceKey)) return;
     sentOnce.add(onceKey);
   }
-  gtag('event', name, params);
+  sendFirstParty(name, window.location.pathname, params);
+  if (enabled) gtag('event', name, params);
 }

@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { lazy, Suspense, useEffect, useRef } from 'react';
 import { Route, Routes, useLocation } from 'react-router-dom';
 import { Header } from './components/Header';
 import { Footer } from './components/Footer';
@@ -10,6 +10,9 @@ import Menu from './pages/Menu';
 import Faq from './pages/Faq';
 import Privacy from './pages/Privacy';
 import NotFound from './pages/NotFound';
+
+// Private dashboard: loaded only when someone opens /stats.
+const Stats = lazy(() => import('./pages/Stats'));
 
 /** Scroll to top (or to #hash) and move focus to <main> on client-side navigation. */
 function useRouteFocus() {
@@ -51,6 +54,14 @@ export default function App() {
           <Route path="/menu" element={<Menu />} />
           <Route path="/faq" element={<Faq />} />
           <Route path="/privacy" element={<Privacy />} />
+          <Route
+            path="/stats"
+            element={
+              <Suspense fallback={<p className="container" style={{ padding: '4rem 0' }}>Loading stats…</p>}>
+                <Stats />
+              </Suspense>
+            }
+          />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>

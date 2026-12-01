@@ -26,6 +26,7 @@ export function usePageViewTracking(consentGranted: boolean) {
   const location = useLocation();
   useEffect(() => {
     if (!consentGranted) return;
+    if (location.pathname.startsWith('/stats')) return; // private dashboard: never measured
     // Wait a tick so the page has set its document.title.
     const t = window.setTimeout(() => trackPageView(location.key, location.pathname + location.search), 0);
     return () => window.clearTimeout(t);

@@ -67,9 +67,18 @@ export const analytics = {
   /** PENDING — GA4 measurement ID, format G-XXXXXXXXXX. Empty = analytics fully inactive. */
   ga4MeasurementId: env('VITE_GA4_MEASUREMENT_ID') || '',
   /** Bump this to ask every visitor for consent again (e.g. after adding a new tool). */
-  consentVersion: 1,
+  /** v2: consent now also covers our own first-party visit statistics. */
+  consentVersion: 2,
   /** Months before we ask again. */
   consentMaxAgeMonths: 12,
+} as const;
+
+/** Targets shown on the private /stats dashboard (from the campaign's SMART objectives). */
+export const statsGoals = {
+  /** Website visits coming from Instagram (organic + Meta ads) during the campaign. */
+  instagramVisits: 100,
+  /** Event registrations (bookings happen in the ticket shop; the dashboard shows clicks as a proxy). */
+  registrations: 30,
 } as const;
 
 export const fundraising = {

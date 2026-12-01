@@ -141,6 +141,23 @@ Helpers en `src/lib/links.ts` (`utmPresets`, `withUtm`).
 
 Esta integración **no está terminada** hasta verificarla con la configuración real del proveedor.
 
+## 8b. Panel de estadísticas propio (`/stats`)
+
+Panel privado tipo GA4 dentro de la propia web: **https://cozy-bbq.netlify.app/stats** (no aparece en el menú y no se indexa).
+
+**Activarlo (una vez):** en Netlify → *Site configuration → Environment variables* → añade `STATS_PASSWORD` con la contraseña que quiera el equipo → *Deploys → Trigger deploy*. Sin esa variable el panel dice que no está configurado.
+
+**Qué muestra:** visitas y páginas vistas por día, visitantes activos ahora, de dónde vienen (Instagram, Meta Ads, búsqueda, WhatsApp, directo, partners…), campañas UTM, webs de referencia, páginas más vistas y de entrada, clics a la tienda por combo, clics de donación por botón, embudo visita → menú → tienda, dispositivos, países, actividad en directo y progreso hacia los objetivos (`statsGoals` en `src/config/site.ts`). Rango 7 días / 30 días / todo; se actualiza solo cada minuto.
+
+**Cómo funciona:**
+- `src/lib/firstParty.ts` envía eventos a `/api/collect` **solo si el visitante acepta la analítica** (mismo consentimiento que GA4; versión de consentimiento 2).
+- `netlify/functions/collect.mts` valida y guarda cada evento en **Netlify Blobs** (`cozy-bbq-stats`). No guarda IP ni pone cookies; usa un ID de sesión aleatorio en `sessionStorage` y el país que da Netlify.
+- `netlify/functions/stats.mts` agrega los datos (con caché por día) y exige la contraseña.
+- Lógica compartida y clasificación de canales: `netlify/lib/stats-core.mts`. Pruebas: `npm run test:stats`.
+- No se cuentan bots, ni el propio panel, ni los navegadores que marquen *"Don't count my own visits"* en el panel (útil para el equipo).
+
+**Limitaciones honestas:** solo cuenta a quien acepta la analítica; las reservas y donaciones reales ocurren en Weeztix y 3FM (el panel muestra clics); el navegador interno de Instagram a menudo no indica la procedencia, por eso conviene usar enlaces con UTM. La política de privacidad dice que los datos se borrarán al evaluar la campaña: hacedlo borrando el store `cozy-bbq-stats` en Netlify (*Blobs*).
+
 ## 9. Estado
 
 **Terminado**

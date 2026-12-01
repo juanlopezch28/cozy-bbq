@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { writeConsent } from '../lib/consent';
 import { useConsent } from '../hooks/useAnalytics';
-import { links } from '../config/site';
+import { links, isGa4Configured } from '../config/site';
 
 const OPEN_EVENT = 'cozybbq:open-cookie-settings';
 export const openCookieSettings = () => window.dispatchEvent(new Event(OPEN_EVENT));
@@ -23,7 +23,9 @@ export function CookieConsent() {
     return () => window.removeEventListener(OPEN_EVENT, handler);
   });
 
-  const bannerVisible = consent === null;
+  const { pathname } = useLocation();
+  // The private /stats dashboard is never measured, so it doesn't need the banner.
+  const bannerVisible = consent === null && !pathname.startsWith('/stats');
   useEffect(() => {
     document.body.classList.toggle('has-cookie-banner', bannerVisible);
   }, [bannerVisible]);
@@ -42,8 +44,9 @@ export function CookieConsent() {
               Cookies? Only if you say so.
             </h2>
             <p>
-              We use optional Google Analytics cookies to understand visits and interactions on our website. You can
-              reject them and still book. Change your choice anytime through Cookie settings.{' '}
+              We use optional analytics to understand visits and interactions on our website: our own anonymous visit
+              statistics{isGa4Configured ? ' and Google Analytics cookies' : ''}. You can reject them and still book.
+              Change your choice anytime through Cookie settings.{' '}
               <Link to="/privacy">Privacy &amp; cookies</Link>
             </p>
           </div>
@@ -84,10 +87,11 @@ export function CookieConsent() {
 
           <div className="cookie-option">
             <div>
-              <h3 id="analytics-label">Analytics (Google Analytics 4)</h3>
+              <h3 id="analytics-label">Analytics</h3>
               <p id="analytics-desc">
-                Helps us understand which pages are visited and which buttons are used. No names, emails or phone
-                numbers are sent. Off unless you switch it on.
+                Our own anonymous visit statistics{isGa4Configured ? ' and Google Analytics 4' : ''}: which pages are
+                visited and which buttons are used. No names, emails, phone numbers or IP addresses are stored. Off
+                unless you switch it on.
               </p>
             </div>
             <button
