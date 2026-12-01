@@ -117,6 +117,9 @@ export default async (req: Request) => {
     combos: top(total.combos, 5),
     donate: top(total.donate, 10),
     funnel: total.funnel,
+    byChannel: Object.entries(total.byChannel ?? {})
+      .sort((a, b) => b[1].sessions - a[1].sessions)
+      .map(([channel, f]) => ({ channel, ...f })),
     realtime: { activeNow, recent },
   });
 };

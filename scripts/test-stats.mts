@@ -40,6 +40,9 @@ check('partner → Partners', core.classifyChannel({ us: 'maeur', um: 'partner' 
 check('google → Search', core.classifyChannel({ r: 'www.google.com' }) === 'Search');
 check('wa.me → WhatsApp', core.classifyChannel({ r: 'wa.me' }) === 'WhatsApp');
 check('none → Direct', core.classifyChannel({}) === 'Direct');
+check('Meta dynamic ig → Meta Ads', core.classifyChannel({ us: 'ig', um: 'paid_social' }) === 'Meta Ads');
+check('Meta dynamic an → Meta Ads', core.classifyChannel({ us: 'an', um: 'paid_social' }) === 'Meta Ads');
+check('google cpc → Paid (other)', core.classifyChannel({ us: 'google', um: 'cpc' }) === 'Paid (other)');
 check('qr → QR code', core.classifyChannel({ us: 'qr', um: 'offline' }) === 'QR code');
 
 // --- collect validation
@@ -77,6 +80,9 @@ check('donate click 1 (cause_hero)', s.totals.donateClicks === 1 && s.donate[0][
 check('channels IG/Search/Direct', ch.Instagram === 1 && ch.Search === 1 && ch.Direct === 1, s.channels);
 check('campaign label', s.campaigns[0]?.[0] === 'instagram / social / cozy_bbq_2026 / story', s.campaigns);
 check('funnel 3→1 menu→1 ticket→1 donate', JSON.stringify(s.funnel) === JSON.stringify({ sessions: 3, menu: 1, ticket: 1, donate: 1 }), s.funnel);
+const byCh = Object.fromEntries(s.byChannel.map((r: any) => [r.channel, r]));
+check('byChannel Instagram 1 visit → 1 ticket', byCh.Instagram?.sessions === 1 && byCh.Instagram?.ticket === 1, s.byChannel);
+check('byChannel Search 1 visit → 1 donate', byCh.Search?.sessions === 1 && byCh.Search?.donate === 1, s.byChannel);
 check('countries NL 2, BE 1', Object.fromEntries(s.countries).NL === 2 && Object.fromEntries(s.countries).BE === 1, s.countries);
 check('realtime active 3', s.realtime.activeNow === 3, s.realtime.activeNow);
 check('daily has 30 days', s.daily.length === 30 && s.daily[29].sessions === 3, s.daily.slice(-2));

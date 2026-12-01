@@ -24,6 +24,7 @@ interface StatsData {
   combos: Pair[];
   donate: Pair[];
   funnel: { sessions: number; menu: number; ticket: number; donate: number };
+  byChannel?: { channel: string; sessions: number; menu: number; ticket: number; donate: number }[];
   realtime: {
     activeNow: number;
     recent: { t: number; n: string; p: string; d: string; cc: string | null; ch: string | null; c: string | null; l: string | null }[];
@@ -31,6 +32,17 @@ interface StatsData {
 }
 
 const PW_KEY = 'cozybbq_stats_pw';
+const SPEND_KEY = 'cozybbq_stats_adspend';
+const META_PLACEMENT: Record<string, string> = {
+  ig: 'Instagram',
+  instagram: 'Instagram',
+  fb: 'Facebook',
+  facebook: 'Facebook',
+  msg: 'Messenger',
+  an: 'Audience Network',
+  meta: 'Meta (placement not tagged)',
+};
+const euro = (n: number) => new Intl.NumberFormat('en-IE', { style: 'currency', currency: 'EUR' }).format(n);
 const RANGES = [
   { id: '7', label: '7 days' },
   { id: '30', label: '30 days' },
@@ -328,6 +340,123 @@ function SimpleTable({ rows, head, label = (k) => k }: { rows: Pair[]; head: [st
   );
 }
 
+function ChannelTable({ rows }: { rows: NonNullable<StatsData['byChannel']> }) {
+  if (!rows.length) return <Empty />;
+  return (
+    <div className="st-scroll">
+      <table className="st-table st-table--num">
+        <thead>
+          <tr>
+            <th scope="col">Channel</th>
+            <th scope="col">Visits</th>
+            <th scope="col">Saw menu</th>
+            <th scope="col">Ticket shop</th>
+            <th scope="col">Conversion</th>
+            <th scope="col">Donate</th>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((r) => (
+            <tr key={r.channel}>
+              <td>{r.channel}</td>
+              <td>{fmt.format(r.sessions)}</td>
+              <td>{fmt.format(r.menu)}</td>
+              <td>{fmt.format(r.ticket)}</td>
+              <td>{pct(r.ticket, r.sessions)}</td>
+              <td>{fmt.format(r.donate)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+function MetaAds({ data }: { data: StatsData }) {
+  const [spend, setSpend] = useState<string>(() => {
+    try {
+      return localStorage.getItem(SPEND_KEY) || String(statsGoals.metaAdBudget);
+    } catch {
+      return String(statsGoals.metaAdBudget);
+    }
+  });
+  const row = data.byChannel?.find((r) => r.channel === 'Meta Ads');
+  const visits = row?.sessions ?? 0;
+  const clicks = row?.ticket ?? 0;
+  const amount = Math.max(0, parseFloat(spend.replace(',', '.')) || 0);
+  const cpc = clicks ? amount / clicks : null;
+  const placements: Pair[] = [];
+  for (const [label, n] of data.campaigns) {
+    const [source, medium] = label.split(' / ');
+    if (!/(paid|cpc|ppc|^ads?$)/.test(medium || '')) continue;
+    const key = META_PLACEMENT[(source || '').toLowerCase()];
+    if (!key) continue;
+    const found = placements.find((p) => p[0] === key);
+    if (found) found[1] += n;
+    else placements.push([key, n]);
+  }
+  placements.sort((a, b) => b[1] - a[1]);
+  const onTarget = cpc !== null && cpc <= statsGoals.metaCpaMax;
+
+  return (
+    <>
+      <div className="st-meta">
+        <div>
+          <p className="st-meta__label">Visits from ads</p>
+          <p className="st-meta__value">{fmt.format(visits)}</p>
+        </div>
+        <div>
+          <p className="st-meta__label">Clicked ticket shop</p>
+          <p className="st-meta__value">{fmt.format(clicks)}</p>
+        </div>
+        <div>
+          <p className="st-meta__label">Cost per visit</p>
+          <p className="st-meta__value">{visits ? euro(amount / visits) : '–'}</p>
+        </div>
+        <div>
+          <p className="st-meta__label">Cost per ticket-shop click</p>
+          <p className="st-meta__value">
+            {cpc === null ? '–' : euro(cpc)}
+            {cpc !== null && (
+              <span className={`st-badge ${onTarget ? 'is-good' : 'is-bad'}`}>
+                {onTarget ? '✓ under' : '✗ over'} {euro(statsGoals.metaCpaMax)}
+              </span>
+            )}
+          </p>
+        </div>
+      </div>
+      <label className="st-spend">
+        Ad spend so far (€, from Meta Ads Manager)
+        <input
+          type="number"
+          min="0"
+          step="0.01"
+          inputMode="decimal"
+          value={spend}
+          onChange={(e) => {
+            setSpend(e.target.value);
+            try {
+              localStorage.setItem(SPEND_KEY, e.target.value);
+            } catch {
+              /* ignore */
+            }
+          }}
+        />
+      </label>
+      {placements.length > 0 && (
+        <>
+          <p className="st-meta__label st-meta__sub">Where the ad was seen</p>
+          <BarList rows={placements} />
+        </>
+      )}
+      <p className="st-note">
+        Only counts ad visitors who accept analytics, so real numbers are higher. Real CPA = spend ÷ bookings from ads:
+        compare with Weeztix sales. CTR and reach come from Meta Ads Manager.
+      </p>
+    </>
+  );
+}
+
 /* ---------------- page ---------------- */
 
 const meta = { title: 'Stats — Cozy BBQ', description: 'Private dashboard.' };
@@ -550,6 +679,14 @@ export default function Stats() {
                   Instagram's in-app browser often hides where a visit comes from, so those visits can show up as "Direct".
                   Use UTM links in the bio and stories.
                 </p>
+              </Card>
+
+              <Card title="Results by channel" sub="Which channels bring visits that act" className="st-span-2">
+                <ChannelTable rows={data.byChannel ?? []} />
+              </Card>
+
+              <Card title="Meta Ads" sub="Paid campaign performance">
+                <MetaAds data={data} />
               </Card>
 
               <Card title="Most viewed pages" sub="Page views">

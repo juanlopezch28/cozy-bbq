@@ -79,6 +79,10 @@ export const statsGoals = {
   instagramVisits: 100,
   /** Event registrations (bookings happen in the ticket shop; the dashboard shows clicks as a proxy). */
   registrations: 30,
+  /** Planned Meta Ads budget in euros (default for the spend field on /stats). */
+  metaAdBudget: 10,
+  /** Target maximum cost per acquisition for Meta Ads, in euros. */
+  metaCpaMax: 6,
 } as const;
 
 export const fundraising = {

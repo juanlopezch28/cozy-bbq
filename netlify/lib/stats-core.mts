@@ -44,8 +44,18 @@ export interface DayAgg {
   countries: Counter;
   combos: Counter;
   donate: Counter;
-  funnel: { sessions: number; menu: number; ticket: number; donate: number };
+  funnel: Funnel;
+  /** Funnel split by the channel each visit came from. */
+  byChannel?: Record<string, Funnel>;
 }
+
+export interface Funnel {
+  sessions: number;
+  menu: number;
+  ticket: number;
+  donate: number;
+}
+const emptyFunnel = (): Funnel => ({ sessions: 0, menu: 0, ticket: 0, donate: 0 });
 
 /* ---------------- validation ---------------- */
 
@@ -90,7 +100,8 @@ export function classifyChannel(e: { r?: string; us?: string; um?: string }): st
   const s = (e.us || '').toLowerCase();
   const m = (e.um || '').toLowerCase();
   const host = (e.r || '').toLowerCase();
-  const isMetaSource = /^(meta|facebook|fb|instagram|ig)/.test(s);
+  // Meta's dynamic {{site_source_name}} gives fb / ig / msg / an (Audience Network).
+  const isMetaSource = /^(meta|facebook|fb|instagram|ig|msg|messenger|an|audience_network|threads)$/.test(s) || /^(meta|facebook|instagram)/.test(s);
   if (/(paid|cpc|ppc|^ads?$|display)/.test(m)) return isMetaSource ? 'Meta Ads' : 'Paid (other)';
   if (m === 'partner' || m === 'partners') return 'Partners';
   if (s.includes('instagram') || s === 'ig' || /(^|\.)instagram\.com$/.test(host)) return 'Instagram';
@@ -176,13 +187,20 @@ export function aggregateDay(date: string, events: StoredEvent[]): DayAgg {
     list.push(e);
     bySession.set(e.sid, list);
   }
+  a.byChannel = {};
   for (const list of bySession.values()) {
-    if (!list.some((e) => e.ns)) continue; // session started on an earlier day
-    a.funnel.sessions++;
-    if (list.some((e) => (e.n === 'page_view' && e.p === '/menu') || (e.n === 'view_item_list' && e.l === 'menu_combos')))
-      a.funnel.menu++;
-    if (list.some((e) => e.n === 'ticket_shop_click')) a.funnel.ticket++;
-    if (list.some((e) => e.n === 'donate_click')) a.funnel.donate++;
+    const start = list.find((e) => e.ns);
+    if (!start) continue; // session started on an earlier day
+    const ch = (a.byChannel[start.ch || 'Direct'] ??= emptyFunnel());
+    const menu = list.some((e) => (e.n === 'page_view' && e.p === '/menu') || (e.n === 'view_item_list' && e.l === 'menu_combos'));
+    const ticket = list.some((e) => e.n === 'ticket_shop_click');
+    const donate = list.some((e) => e.n === 'donate_click');
+    for (const f of [a.funnel, ch]) {
+      f.sessions++;
+      if (menu) f.menu++;
+      if (ticket) f.ticket++;
+      if (donate) f.donate++;
+    }
   }
   return a;
 }
@@ -202,6 +220,13 @@ export function mergeDays(days: DayAgg[]) {
     total.funnel.menu += d.funnel.menu;
     total.funnel.ticket += d.funnel.ticket;
     total.funnel.donate += d.funnel.donate;
+    for (const [ch, f] of Object.entries(d.byChannel ?? {})) {
+      const t = ((total.byChannel ??= {})[ch] ??= emptyFunnel());
+      t.sessions += f.sessions;
+      t.menu += f.menu;
+      t.ticket += f.ticket;
+      t.donate += f.donate;
+    }
   }
   return total;
 }

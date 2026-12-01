@@ -143,6 +143,14 @@ Helpers en `src/lib/links.ts` (`utmPresets`, `withUtm`).
 | Grupos de WhatsApp | `cozy-bbq.netlify.app/wa` | WhatsApp |
 | QR de la presentación / carteles | `cozy-bbq.netlify.app/qr` | QR code · `…/ presentation` |
 
+**Anuncios de Meta (recomendado en vez de `/ad`):** en Ads Manager, a nivel de anuncio → *Destino → Website URL* pon `https://cozy-bbq.netlify.app/` y en **URL parameters** pega:
+
+```
+utm_source={{site_source_name}}&utm_medium=paid_social&utm_campaign=cozy_bbq_2026&utm_content={{ad.name}}
+```
+
+Meta rellena `{{site_source_name}}` con `ig`, `fb`, `msg` o `an` (dónde se vio el anuncio) y `{{ad.name}}` con el nombre del anuncio (pon nombres sin espacios, p. ej. `reel_ad`, `static_ad`). En `/stats` todo eso cuenta como **Meta Ads**, separado del Instagram orgánico; la tarjeta *Meta Ads* muestra visitas, clics a la tienda, coste por visita y por clic (introduce el gasto real) frente al objetivo `statsGoals.metaCpaMax`, y en qué plataforma se vio. La tabla *Results by channel* compara la conversión de cada canal.
+
 Para añadir otro (p. ej. un partner), copia un bloque `[[redirects]]` encima del fallback `/*`, con `utm_medium=partner`.
 
 **Medición de compras en Weeztix (pendiente, ver la guía de GTM de Weeztix):**
