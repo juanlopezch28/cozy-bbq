@@ -51,7 +51,7 @@ export const links = {
    */
   ticketShopByChannel: {
     meta_ads: 'https://weeztix.shop/quycymbq',
-    instagram: '',
+    instagram: 'https://weeztix.shop/xvrredad',
   },
   /** Name of the ticketing platform, shown in public copy. */
   ticketShopProvider: 'Weeztix',

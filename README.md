@@ -86,7 +86,7 @@ La web no simula carritos, pagos ni confirmaciones: todo ocurre en Weeztix.
 `links.ticketShopByChannel` en `src/config/site.ts` asigna un **enlace de seguimiento de Weeztix** a cada canal. Quien llega a la web desde ese canal (detectado por las UTM o el referrer de la primera página, solo en memoria: `src/lib/landingChannel.ts`) reserva a través de ese enlace, y Weeztix muestra las ventas de cada uno en *Enlaces de seguimiento*. Funciona aunque se rechacen las cookies.
 
 - `meta_ads`: `https://weeztix.shop/quycymbq`
-- `instagram`: pendiente (vacío = tienda normal)
+- `instagram`: `https://weeztix.shop/xvrredad` (bio, stories y posts orgánicos)
 
 ## 7. Donaciones
 
