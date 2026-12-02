@@ -81,6 +81,13 @@ Las variables tienen prioridad sobre `site.ts`. Ver `.env.example`.
 
 La web no simula carritos, pagos ni confirmaciones: todo ocurre en Weeztix.
 
+### Ventas por canal (enlaces de seguimiento de Weeztix)
+
+`links.ticketShopByChannel` en `src/config/site.ts` asigna un **enlace de seguimiento de Weeztix** a cada canal. Quien llega a la web desde ese canal (detectado por las UTM o el referrer de la primera página, solo en memoria: `src/lib/landingChannel.ts`) reserva a través de ese enlace, y Weeztix muestra las ventas de cada uno en *Enlaces de seguimiento*. Funciona aunque se rechacen las cookies.
+
+- `meta_ads`: `https://weeztix.shop/quycymbq`
+- `instagram`: pendiente (vacío = tienda normal)
+
 ## 7. Donaciones
 
 **Conectada:** `https://www.npo3fm.nl/kominactie/acties/cozy-bbq` (valor por defecto de `links.donationUrl` en `src/config/site.ts`; `VITE_DONATION_URL` en Netlify lo sustituye). El botón **"Donate to the cause"** (`src/components/DonateButton.tsx`) abre esa página en una pestaña nueva, registra `donate_click` con `link_location`, y aparece en:

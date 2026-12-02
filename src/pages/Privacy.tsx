@@ -63,7 +63,9 @@ export default function Privacy() {
           <h2>Ticket shop and external links</h2>
           <p>
             Bookings and payments happen in our ticket shop, powered by {links.ticketShopProvider}. It is a separate website with its own
-            privacy policy and cookie settings, which our cookie choice does not control. The same applies to Google
+            privacy policy and cookie settings, which our cookie choice does not control. If you arrived through one of our
+            ads or our Instagram, the booking button uses a channel-specific shop link, so we can see how many tickets
+            each channel sold; it doesn't identify you and nothing is stored on your device for it. The same applies to Google
             Maps, WhatsApp, Instagram and the 3FM website when you open them.
           </p>
 

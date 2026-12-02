@@ -1,6 +1,7 @@
 import { links, isWeeztixConfigured } from '../config/site';
 import type { Combo } from '../content/menu';
 import { track } from '../lib/analytics';
+import { landingChannel } from '../lib/landingChannel';
 import { useLocation } from 'react-router-dom';
 
 interface Props {
@@ -25,7 +26,8 @@ export function TicketButton({ combo, label = 'Book your combo', className = '' 
     );
   }
 
-  const href = combo?.shopUrl || links.weeztixShopUrl;
+  const channelUrl = landingChannel ? links.ticketShopByChannel[landingChannel] : '';
+  const href = combo?.shopUrl || channelUrl || links.weeztixShopUrl;
   return (
     <a
       className={`btn btn--primary btn--lg ${className}`}

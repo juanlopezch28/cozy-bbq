@@ -44,6 +44,15 @@ export const links = {
    */
   weeztixShopUrl:
     env('VITE_TICKET_SHOP_URL') || env('VITE_WEEZTIX_SHOP_URL') || 'https://shop.weeztix.com/66ba9dac-e459-11f1-8e27-d65b0659bc31',
+  /**
+   * Weeztix tracking links ("Enlaces de seguimiento") per channel. Visitors who
+   * landed from that channel book through it, so Weeztix shows sales per
+   * channel. Empty = the normal shop link above.
+   */
+  ticketShopByChannel: {
+    meta_ads: 'https://weeztix.shop/quycymbq',
+    instagram: '',
+  },
   /** Name of the ticketing platform, shown in public copy. */
   ticketShopProvider: 'Weeztix',
   /**
